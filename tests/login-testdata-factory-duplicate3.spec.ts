@@ -14,7 +14,7 @@ for (const usersloginTestDataFromJson of loginTestDataFromJson) {
     
     test(`Login test : usersloginTestDataFromJson - ${usersloginTestDataFromJson.username} tag: ['@API', '@UAT']` , async ({page, loginPage, landingPage}) => {
     
-    await page.goto('/');
+    // await page.goto('/');
 
     // Open login pop-up
     // await landingPage.navigateToLandingPage()
@@ -36,7 +36,7 @@ for (const usersloginTestDataFromCsv of loginTestDataFromCsv) {
     
     test(`Login test : usersloginTestDataFromCsv - ${usersloginTestDataFromCsv.username}`, async ({page, loginPage, landingPage,}) => {
     
-    await page.goto('/');
+    // await page.goto('/');
 
     // Open login pop-up
     // await landingPage.navigateToLandingPage()
@@ -58,7 +58,7 @@ for (const usersloginTestDataFromXLSX of loginTestDataFromExcel) {
     
     test(`Login test : usersloginTestDataFromXLSX - ${usersloginTestDataFromXLSX.username}`, async ({page, loginPage, landingPage,}) => {
     
-    await page.goto('/');
+    // await page.goto('/');
 
     // Open login pop-up
     // await landingPage.navigateToLandingPage()

@@ -31,7 +31,8 @@ map.forEach((value, key) => {
 console.log(finalStrigWithFrequency2) // a2p4l2e2z1
 
 /*
-Brooo! 😂 The confusion is actually very understandable. The trick is to understand what map.get(char) returns when the character is not present in the Map.
+=> explanation of map.set(char, (map.get(char) ?? 0) + 1) 
+The trick is to understand what map.get(char) returns when the character is not present in the Map.
 
 Let's take it slowly, especially the first iteration.
 1. First, understand an empty Map

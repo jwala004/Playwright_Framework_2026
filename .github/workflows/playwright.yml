@@ -21,6 +21,7 @@ on:
 # Least privilege
 permissions:
   contents: read
+  packages: read
 
 # Prevent overlapping executions for the same environment
 concurrency:

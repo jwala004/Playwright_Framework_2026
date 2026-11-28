@@ -18,7 +18,7 @@ export default defineConfig({
         //     height: 1080,
         // },
         // Force headless mode in CI environments
-        headless: process.env.CI ? true : true,
+        headless: process.env.CI ? true : false,
         screenshot: 'only-on-failure',
         video: 'retain-on-failure',
         /* 
@@ -35,60 +35,88 @@ export default defineConfig({
     // Use 2 workers in CI (matches 2 vCPUs), fallback to environment variable or 3 locally
     workers: process.env.CI ? 2 : Number(process.env.WORKERS ?? 3),
     /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-    reporter: [
-        ['line'],
-        ['html', {
-            outputFolder: 'html-reports',
-            open: 'never'
-        }],
-        ['junit', {
-            outputFile: 'test-results/junit.xml'
-        }],
-        ['allure-playwright', { resultsDir: "allure-results" }]
-    ],
+    // reporter: [
+    //     ['line'],
+    //     ['html', {
+    //         outputFolder: 'html-reports',
+    //         open: 'never'
+    //     }],
+    //     ['junit', {
+    //         outputFile: 'test-results/junit.xml'
+    //     }],
+    //     ['allure-playwright', { resultsDir: "allure-results" }]
+    // ],
+
+// configuration changes to implement sharding
+// reporter: process.env.CI ? 
+//     [
+//         ['blob', {
+//             outputDir: 'blob-report'
+//         }],
+//         ['junit', {
+//             outputFile: 'test-results/junit.xml'
+//         }],
+//         ['allure-playwright', {
+//             resultsDir: 'allure-results'
+//         }]
+//     ]
+//     : [
+//         ['line'],
+//         ['html', {
+//             outputFolder: 'html-reports',
+//             open: 'never'
+//         }],
+//         ['junit', {
+//             outputFile: 'test-results/junit.xml'
+//         }],
+//         ['allure-playwright', {
+//             resultsDir: 'allure-results'
+//         }]
+//     ],
+
 
     projects: [
-        // 1. Setup Project: Executes auth.setup.ts first
-        {
-            name: 'setup',
-            testMatch: /.*\.setup\.ts/,
-        },
+    //     // 1. Setup Project: Executes auth.setup.ts first
+    //     {
+    //         name: 'setup',
+    //         testMatch: /.*\.setup\.ts/,
+    //     },
+    //     {
+    //         name: 'chromium',
+    //         dependencies: ['setup'], // Ensures setup finishes before running these tests
+    //         use: {
+    //             ...devices['Desktop Chrome'],
+    //             storageState: './playwright/.auth/user.json', // Automatically injects cookies & localStorage
+    //             // headless: true, // not needed, as headless is already set in the global use options
+    //             /* 3. Pass launch arguments for Chromium-based browsers */
+    //         // viewport: null,
+    //         // launchOptions: {
+    //         //     args: [
+    //         //         '--start-maximized',
+    //         //         '--window-position=0,0',
+    //         //         '--window-size=1920,1080',
+    //         //     ],
+    //         // },
+    //         }
+    //     },
+
+    //     {
+    //         name: 'firefox',
+    //         dependencies: ['setup'], // Ensures setup finishes before running these tests
+    //         use: {
+    //             ...devices['Desktop Firefox'],
+    //             storageState: './playwright/.auth/user.json', // Automatically injects cookies & localStorage
+    //             // headless: true, // not needed, as headless is already set in the global use options
+    //             /* 3. Pass launch arguments for Chromium-based browsers */
+    //         }
+    //     },
+
         {
             name: 'chromium',
-            dependencies: ['setup'], // Ensures setup finishes before running these tests
             use: {
                 ...devices['Desktop Chrome'],
-                storageState: './playwright/.auth/user.json', // Automatically injects cookies & localStorage
-                // headless: true, // not needed, as headless is already set in the global use options
-                /* 3. Pass launch arguments for Chromium-based browsers */
-            // viewport: null,
-            // launchOptions: {
-            //     args: [
-            //         '--start-maximized',
-            //         '--window-position=0,0',
-            //         '--window-size=1920,1080',
-            //     ],
-            // },
             }
         },
-
-        {
-            name: 'firefox',
-            dependencies: ['setup'], // Ensures setup finishes before running these tests
-            use: {
-                ...devices['Desktop Firefox'],
-                storageState: './playwright/.auth/user.json', // Automatically injects cookies & localStorage
-                // headless: true, // not needed, as headless is already set in the global use options
-                /* 3. Pass launch arguments for Chromium-based browsers */
-            }
-        },
-
-        // {
-        //     name: 'chromium',
-        //     use: {
-        //         ...devices['Desktop Chrome'],
-        //     }
-        // },
 
         // {
         //     name: 'firefox',

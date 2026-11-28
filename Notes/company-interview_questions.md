@@ -56,5 +56,35 @@ Luxsoft  Interview questions:
 2. 
 3. 
 
+=====================================================================================================================================================
+Genpact  Interview questions:
+2nd round:
+1. // scenario: in a page there are 5 products listed [name, price, size, quantity], add to cart button(common loator).
+- click on add to cart button for product with price 399
+
+await page.locator('.prices').filter({hasText : 399}).getByRole('button', {name : 'Add to Cart'}).click()
+
+- model hadling for first time user
+
+2. If a user logins into the system, then sometimes a pop up shows and sometimes it doesn't. Write the code to handle this scenario, so that test-execution doesn't get obstructed.
+
+const modelState: boolean = await page.locator('.model').isVisible();
+
+if(modelState){
+await page.getByRole('button', {name : 'Close'}).click()
+// now start execution
+}else{
+// continue the execution
+}
+
+1st round:
+1. Adavantages of TestNG
+2. Program (reverse string maintaining its position)
+3. Parallel execution
+4. 
+
+
+
+
 
 

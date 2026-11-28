@@ -1,6 +1,8 @@
 import { test, expect } from '../fixtures/testFixture'
 
 
+test.use({ storageState: { cookies: [], origins: [] } })
+
    test("TC_001 - Verify login success - test data supplied via fixture", async ({landingPage ,loginPage, page , userData }) => {
       await landingPage.navigate()
       await landingPage.navigateToLoginPopUp()

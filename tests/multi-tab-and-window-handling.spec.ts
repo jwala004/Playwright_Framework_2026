@@ -7,6 +7,11 @@ test('Multi-pages handling or New Pages/tabs handling', async({page, context}) =
     // 1. Navigate to your base URL
     await page.goto('/');
 
+    
+    
+
+
+
     await page.getByRole('button', {name : 'Alerts & Windows'}).click()
 
     await page.getByRole('main').getByRole('link', {name:'Browser Windows'}).click()
@@ -36,8 +41,9 @@ test('Multi-pages handling or New Pages/tabs handling', async({page, context}) =
 
     // 5. Switch back automatically by simply using the original 'page' variable
     // Playwright keeps the main page active in the background
-     // 2. Open the new tab by clicking the trigger element
-    const [newPage2] = await Promise.all([context.waitForEvent('page'), page.getByRole('button', {name : ' New Tab'}).click()])
 
-    await page.pause()
+     // 2. Open the new tab by clicking the trigger element
+    // const [newPage2] = await Promise.all([context.waitForEvent('page'), page.getByRole('button', {name : ' New Tab'}).click()])
+
+    // await page.pause()
 })

@@ -1,20 +1,20 @@
 # . What are the key features of Playwright that make it a powerful automation tool?
 Playwright provides;
 - cross-browser compatibility
-- automatic waiting
+- auto waiting
 - robust locators and 
 - built-in support for mobile emulation and accessibility testing.
 - It also offers features like tracing, screenshots, and PDF generation.
 
 # Playwright Advantages over Selenium.
 1. Pick locator tool
-2. Code generation tool (Playwright Test Generator)
+2. Codegen tool (Playwright Test Generator)
 3. Fixtures
 4. Locators of Playwright are very advanced
 5. Playwright installation and setup is very easy (Easy Setup and Configuration)
 6. Parallel testing feature
 7. Screenshot feature (Taking screenshot is very easy, it's configuration is very easy)
-8. Codegen tool
+8. 
 9. Playwright Inspector (Debugging tool)
 10. Trace Viewer
 11. Built-in Reporters: List, Dot, Line, JSON, JUnit, HTML and Allure reports
@@ -88,8 +88,7 @@ The Playwright Inspector is a debugging tool that allows you to inspect the DOM,
 
 
 #  Explain the different types of locators available in Playwright.
-# -> this one needs improvement
-Playwright supports various locator types, including text, CSS, XPath, id, and data-testid. I can combine these locators using logical operators like and, or, and not to create more specific and robust locators.
+
 
 
 # How do you handle iframes and nested frames in Playwright?
@@ -148,7 +147,7 @@ In Playwright, a context represents a browser context, which can have multiple p
 # 15. What is the purpose of the waitForSelector() method?
 The waitForSelector() method waits for an element to appear in the DOM before proceeding. It helps us to handle dynamic content loading:
 
-await page.waitForSelector('div#content');
+await page.waitForSelector('div#content', { timeout: 5000 });
 
 // Explicitly wait for the dynamic question container to appear
 const questionElement = await page.waitForSelector('.security-question-row', { state: 'visible', timeout: 5000 });
@@ -197,13 +196,13 @@ Use the keyboard object to simulate keyboard input:
 await page.keyboard.type('Hello, World!');
 
 #  How do you run tests in parallel using Playwright?
-- Methpd 1:
+- Method 1:
 Configure 'workers' count in the 'playwright.config.ts' file;
 
 workers : 2 
 and set fullyParallel : true
 
-- Methpd 2:
+- Method 2:
 You can run tests in parallel by using the --workers flag when executing tests or
 by configuring the workers property in the Playwright configuration file.
 
@@ -252,9 +251,36 @@ The page.goto() method is used to navigate to a specified URL and wait for the p
 
 
 # 29. How do you handle multiple tabs in Playwright?
-You can handle multiple tabs by listening for the page.on('page') event and managing the new page instance:
 
-const [newPage] = await Promise.all([page.waitForEvent('page'), page.click('a#openNewTab')]);
+test('Handle new tab and perform login', async ({ page }) => {
+
+    // 1. Wait for the popup and click the trigger
+    const [newPage] = await Promise.all([page.waitForEvent('popup'), page.getByRole('button', { name: 'New Tab' }).click()]); 
+    // page.waitForEvent('popup') - it can handle both a new page and a new window
+    
+    // 2. Wait for the new page to load
+       await newPage.waitForLoadState('domcontentloaded');
+
+    // 3. Validate the URL
+       await expect(newPage).toHaveURL('https://questaspire.com/');
+
+    // 4. Perform interactions on the new tab
+       await newPage.getByPlaceholder('Email or phone number').fill(process.env.TEST_EMAIL!);
+
+       await newPage.getByPlaceholder('Enter password').fill(process.env.TEST_PASSWORD!);
+
+       await newPage.getByRole('button', { name: 'Login' }).click();
+
+    // 5. Validate successful login
+       await expect(newPage.getByText('Login successful', { exact: true })).toBeVisible();
+
+       await newPage.close();
+
+    // 7. Original page is still available
+    await expect(page).toHaveURL(/your-original-page/);
+});
+
+    
 
 
 # 30. How do you clear cookies in Playwright?
@@ -282,7 +308,7 @@ test('Handle popup window', async ({ page }) => {
     // 2. Wait for popup page to load
     await popup.waitForLoadState('domcontentloaded');
 
-    // 4. Interact with elements inside the popup
+    // 3. Interact with elements inside the popup
     await popup.getByLabel('Username').fill('myUsername');
     await popup.getByLabel('Password').fill('myPassword');
 });
@@ -292,10 +318,8 @@ test('Handle popup window', async ({ page }) => {
 
 await page.screenshot({ path: 'fullpage.png', fullPage: true });
 
-
 # How do you take screenshots of specific element in Playwright?
 await page.locator('.user-profile-card').screenshot({ path: 'screenshots/user-card.png' });
-
 
 # . What is the use of the page.waitForTimeout() method?
 The page.waitForTimeout() method is used to pause the execution for a specified amount of time (in milliseconds):
@@ -511,7 +535,6 @@ await page.locator('.login-form')
 
 # What is the use of package-lock.json?
 package-lock.json is a file automatically generated by npm that records the exact versions of dependencies installed in your Node.js project.
-
 Its main purpose is to ensure consistent and reproducible dependency installation across different machines and environments.
 
 
@@ -588,7 +611,7 @@ Page → A tab within a context.
 - TypeScript/JavaScript is Single-Threaded.
 
 In JavaScript/TypeScript, 
-- A Promise represents the eventual result of an asynchronous operation.
+- A Promise represents the eventual completion of an asynchronous operation.
 - A Promise is an object that represents the eventual completion of an asynchronous operation.
 It can be in pending, fulfilled, or rejected state. In Playwright, many APIs 
 such as goto(), click(), fill(), and textContent() return Promises, which we generally handle using await inside asynchronous test functions.
@@ -654,7 +677,7 @@ It means a task can start, and the program can move on to do other things withou
 Because JavaScript is single-threaded, using async/await allows the main thread to send commands to the browser and handle other tasks without freezing the entire 
 application while waiting for the browser to respond.
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
-# Why Playwright is More Stable ?
+# Why Playwright is more Stable ?
 Playwright automatically waits for:
 - DOM attachment
 - Visibility
@@ -684,7 +707,6 @@ Even in this simple example, Playwright:
 - closes everything after the test
 
 The test runner abstracts these lifecycle steps so you can focus on the test logic.
----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 # Top Playwright CLI Commands You Must Know!
@@ -740,16 +762,10 @@ Git Last changed File - Playwright Tutorial | Push Code to Github | Clone Reposi
 - npx playwright test  --only-changed
 
 Check Playwright version
-- npx playwright --version
-
-Or
-- npx playwright -V
+- npx playwright --version Or - npx playwright -V
 
 Playwright CLI help -
-- npx playwright --help
-
-Or
-- npx playwright -h
+- npx playwright --help Or - npx playwright -h
 
 -----------------------------------------------------------------------------------------------------------------------------------
 # clicks on submit button to do login and checks for the API response and verifies that the response is 200, and check the success message is displayed.
@@ -943,6 +959,89 @@ Also, Selenium 4 has introduced improvements such as Selenium Manager and WebDri
 7. getByTestId()
 8. CSS Locator
 9. XPath
+
+1. getByRole() - Locates elements based on their accessible role and name.
+
+// Locate and click a button
+await page.getByRole('button', { name: 'Login' }).click();
+
+// Locate a checkbox
+await page.getByRole('checkbox', { name: 'Remember me' }).check();
+
+2. getByLabel() - Locates form elements using their associated label.
+
+// HTML: <label for="email">Email Address</label>
+await page.getByLabel('Email Address').fill('test@gmail.com');
+
+// HTML: <label for="password">Password</label>
+await page.getByLabel('Password').fill('Test@123');
+
+3. getByPlaceholder() - Locates input elements using their placeholder attribute.
+
+// HTML: <input placeholder="Enter your email">
+await page.getByPlaceholder('Enter your email').fill('test@gmail.com');
+
+4. getByText() - Locates elements based on their visible text content.
+
+// HTML: <a>Shop Now</a>
+await page.getByText('Shop Now', { exact: true }).click();
+
+5. getByAltText() - Locates images using their alt attribute.
+
+// HTML: <img src="logo.png" alt="Company Logo">
+// Click on an image
+await page.getByAltText('Company Logo').click();
+
+6. getByTitle() - Locates elements using their title attribute.
+
+// HTML: <button title="Close">X</button>
+await page.getByTitle('Close').click();
+
+7. getByTestId() - Locates elements using a dedicated test ID attribute.
+
+// HTML: <button data-testid="login-button">Login</button>
+await page.getByTestId('login-button').click();
+
+8. CSS Locator - Locates elements using CSS selectors such as ID, class, attributes, and relationships.
+
+// Locate by ID
+await page.locator('#email').fill('test@gmail.com');
+
+// Locate by class
+await page.locator('.login-button').click();
+
+// Locate by attribute
+await page.locator('input[type="password"]').fill('Test@123');
+
+// Locate by CSS combination
+await page.locator('button.submit-btn').click();
+
+9. XPath Locator - Locates elements by navigating the DOM using XPath expressions.
+
+// Locate by text
+await page.locator("//button[text()='Login']").click();
+
+// Locate by attribute
+await page.locator("//input[@id='email']").fill('test@gmail.com');
+
+// Locate using contains()
+await page.locator("//button[contains(text(),'Login')]").click();
+
+// Locate a child element
+await page.locator("//div[@class='login-form']//input[@type='password']").fill('Test@123');
+
+# Which locators should you prefer in real projects?
+My recommended priority for maintainable Playwright automation:
+1. getByRole() – First preference.
+2. getByLabel() – Excellent for form fields.
+3. getByTestId() – Excellent when developers support test IDs.
+4. getByPlaceholder() – Useful for input fields.
+5. getByText() – Useful for visible text.
+6. getByAltText() – Useful for images.
+7. getByTitle() – Useful when title attributes are available.
+8. CSS Locator – When semantic locators are insufficient.
+9. XPath – Prefer only when necessary.
+
 -----------------------------------------------------------------------------------------------------------------------------------
 # Why does Playwright recommend getByRole() over CSS selectors?
 getByRole() uses semantic roles and accessible names from the browser's accessibility tree, aligning tests with user interactions instead of implementation details. This makes tests more maintainable and also helps validate application accessibility.
@@ -1132,7 +1231,7 @@ answer: 4 workers will run in parallel, but when a single file will be pending w
 
 => tests
 
-=> fixtures - [pagefixtures, testdatafixtures]
+=> fixtures - [pagefixtures]
 
 => env-files
 - .env.dev
@@ -1183,5 +1282,7 @@ Remember:
 1. Pino (very fast and provides excellent performace)
 2. Winston (good , supports customized logging)
 -----------------------------------------------------------------------------------------------------------------------------------
+# try-catch handles runtime exceptions, not every unexpected or invalid result. In JavaScript, undefined, null, and NaN are valid values and don't automatically trigger exceptions.
 -----------------------------------------------------------------------------------------------------------------------------------
-
+const str : string = 'reverse only the vowels'
+console.log(str.replace(/[' ']/g, '-')) // reverse-only-the-vowels
