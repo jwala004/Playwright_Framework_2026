@@ -45,10 +45,13 @@ Hooks are user-defined commands or scripts that execute automatically at specifi
 QA example: Run formatting or lint checks after code modifications.
 11. Can Claude Code generate Playwright automation scripts?
 Yes. It can analyze application code or requirements and generate Playwright test scripts using TypeScript, locators, fixtures, and Page Object Model patterns.
+
 12. How can Claude Code help in debugging flaky tests?
 It can analyze test failures, execution logs, screenshots, traces, and code to identify potential causes and recommend fixes.
+
 13. Can Claude Code generate API automation scripts?
 Yes. It can generate REST Assured test scripts, request specifications, POJOs, authentication handling, response assertions, and API chaining logic.
+
 14. How can Claude Code help with regression testing?
 It can analyze code changes, identify potentially impacted functionality, suggest relevant regression scenarios, and help generate or update automation scripts.
 
@@ -60,6 +63,7 @@ Example: Playwright MCP	Example: API testing skill
 
 16. What is the difference between CLAUDE.md and Skills?
 CLAUDE.md contains general project instructions that Claude should follow, whereas Skills provide specialized instructions for particular tasks.
+
 17. How do you ensure AI-generated test scripts are reliable?
 - Review generated code.
 - Validate locators and assertions.
@@ -76,8 +80,10 @@ AI-generated scripts should never be trusted without validation.
 - May introduce unreliable locators or assertions.
 - Requires human review and validation.
 - Tool access depends on configured permissions.
+
 19. How do you ensure security while using Claude Code?
 Use appropriate permissions, avoid exposing credentials, use environment variables and secrets, review proposed commands, and restrict access to sensitive files and systems.
+
 20. How would you design an AI-assisted QA workflow using Claude Code?
 I would divide the workflow into specialized stages:
 1. Requirement analysis.

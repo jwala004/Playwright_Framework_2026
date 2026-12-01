@@ -17,7 +17,7 @@ Playwright provides;
 8. 
 9. Playwright Inspector (Debugging tool)
 10. Trace Viewer
-11. Built-in Reporters: List, Dot, Line, JSON, JUnit, HTML and Allure reports
+11. Built-in Reporters: List, Dot, Line, Blob, JSON, JUnit, HTML and Allure reports
 12. Reuse of Authentication state (Save and Reuse Authentication State | Skip Login)
 13. Cross-Browser Support - Chromium browsers (Chrome, Edge), Webkit (Safari), and Firefox
 14. Multi-Language Support - JavaScript / TypeScript, Python, Java
@@ -1122,13 +1122,13 @@ console.log(cb11.subtract(10, 5));  // 5
 - Interfaces support abstraction by separating the contract from its implementation.
 - Interfaces are removed during TypeScript compilation and do not exist at JavaScript runtime.
 
------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 #  Lazy locators meaning in playwright
 Lazy locators in Playwright mean that creating a locator by page.locator(...) or page.getByRole(...) does not immediately search the DOM or throw an error if the element isn't on the page yet. Instead, it simply defines a lightweight recipe/instruction for how to find the element later.
 
 Playwright only queries the live DOM at the exact moment an action (like .click(), .fill()) or assertion (like expect(locator).toBeVisible()) is executed—and it re-evaluates the locator fresh on every single interaction
------------------------------------------------------------------------------------------------------------------------------------
-# web table - price column -  price is in dollar, we have to get the prices greater than 500$, and put in descending order, return it in double.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# web table - price column -  price is in dollar, we have to get the prices greater than 500$, and put in descending order, return it in double. [Luxsoft]
 async function getHighValuePrices(page: Page): Promise<number[]> {
     const priceElements = await page.locator('table tbody tr td:nth-child(3)').allTextContents();
     const result: number[] = [];

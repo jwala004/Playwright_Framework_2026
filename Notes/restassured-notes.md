@@ -25,9 +25,9 @@ Your example has this structure:
 Here, data is an array containing employee objects.
 
 To retrieve employee names:
-List<String> names = response.jsonPath().getList("data.employee_name");
+List<String> nameslist = response.jsonPath().getList("data.employee_name");
 
-Assert.assertTrue(names.contains("Tiger Nixon"));
+Assert.assertTrue(nameslist.contains("Tiger Nixon"));
 
 
 Why data.employee_name? Because employee_name is inside each object in the data array.
@@ -50,8 +50,7 @@ Suppose the API returns this JSON instead:
 Here, the root of the JSON response is itself an array. There is no data wrapper.
 
 You can retrieve employee names like this:
-List<String> names =
-    response.jsonPath().getList("employee_name");
+List<String> names = response.jsonPath().getList("employee_name");
 
 Assert.assertTrue(names.contains("Tiger Nixon"));
 
@@ -59,13 +58,13 @@ Assert.assertTrue(names.contains("Tiger Nixon"));
 Notice that you don't need data.employee_name. REST Assured evaluates employee_name against the objects in the root array.
 
 You can also retrieve a particular employee's name by index:
-String name =
-    response.jsonPath().getString("[0].employee_name");
+String name = response.jsonPath().getString("[0].employee_name");
 
 Assert.assertEquals(name, "Tiger Nixon");
 
 
 The [0] refers to the first object in the root array.
+
 3. Case 3: JSON response is a single object
 Suppose the API returns just one employee:
 {
@@ -83,6 +82,7 @@ String name = response.jsonPath().getString("employee_name");
 Assert.assertEquals(name, "Tiger Nixon");
 
 Here, employee_name is sufficient because it is a direct property of the root object.
+
 4. Quick reference: Which JSONPath should you use?
 JSON response structure	JSONPath for employee names
 Object containing an array under data	data.employee_name
@@ -98,8 +98,8 @@ Follow these steps:
 2. If the root is an object, check whether the required property is nested under another key such as data, employees, or results.
 3. If the root is an array, access the field directly across its elements or use an index to select a particular element.
 4. Use the corresponding JSONPath in REST Assured and validate the returned value.
-You can also print the response while debugging:
-response.prettyPrint();
+
+You can also print the response while debugging: response.prettyPrint();
 
 Or inspect the root type:
 Object body = response.jsonPath().get("$");
@@ -109,7 +109,7 @@ The exact Java type depends on the response structure and REST Assured's parsing
 
 Interview-ready answer:
 In REST Assured, the JSONPath depends on the response structure. If the response contains an array under a key such as data, I use data.employee_name. If the response itself is a root-level array, I can use employee_name to retrieve that field from its elements. If the response is a single object, I use employee_name directly. So, I first inspect the JSON structure and then construct the appropriate JSONPath rather than assuming every API response contains a data key.
-
+==================================================================================================================================================================
 # How to pass username and password or authentication parameters?
 
 # Basic Authentication
@@ -152,7 +152,7 @@ String token = response.jsonPath().getString("access_token");
 If the login API returns an access token, pass it in the Authorization header for subsequent requests.
 Response response =
     given()
-        .header("Authorization", "Bearer " + token)
+        .header("Authorization", "Bearer " + token) // there must be a single space after "Bearer " 
     .when()
         .get("/api/employees");
 
@@ -167,16 +167,15 @@ Response response =
     .when()
         .get("/api/employees");
 
-# 3. What is path parameter?
+# What is path parameter?
 
 
 
-# 4. What is query parameter?
+# What is query parameter?
 
 
-
+==================================================================================================================================================================
 # How do you bypass SSL certificate validation errors in API tests?(both when manually testing it in postman or some other tool or when automating it using restassured)
-
 SSL certificate validation errors commonly occur when an API uses a self-signed certificate, an expired certificate, an untrusted Certificate Authority (CA), or an incorrectly configured certificate chain.
 
 How to bypass SSL validation in Postman?
@@ -208,8 +207,8 @@ public class SSLTest {
     }
 }
 
-# =================================================================================================================================
-# 29. What is ObjectMapper in Rest Assured/Jackson library?
+# ==================================================================================================================================================================
+# What is ObjectMapper in Rest Assured/Jackson library?
 - Jackson's ObjectMapper converts 
 Java objects into JSON and JSON into Java objects. This process is called serialization and deserialization.
 
@@ -368,7 +367,7 @@ String json = mapper.writeValueAsString(employee);
 
 Deserialization:
 Employee employee = mapper.readValue(json, Employee.class);
-
+==================================================================================================================================================================
 # What is API mocking?
 API mocking means creating a simulated API that behaves like a real API without depending on the actual backend service.
 WireMock intercepts requests sent to its mock server and returns predefined responses.
@@ -393,18 +392,23 @@ For example:
 - Return 500 when the payment service encounters an internal error.
 - Simulate a timeout to test how your application handles slow responses.
 This allows you to test your application's behavior without depending on the actual Payment Service.
-
+==================================================================================================================================================================
 # How do you handle API authentication using Bearer Tokens?
 
 
+
+==================================================================================================================================================================
 # How do you generate and publish Extent or Allure reports as part of a CI/CD pipeline?
 
 
-# 37. Write Java code to verify the response of API for a particular scenario with assertions.
+
+==================================================================================================================================================================
+# Write Java code to verify the response of API for a particular scenario with assertions.
 
 
-# ## 2. Senior SDET-Specific Puzzles and Scenarios
 
+==================================================================================================================================================================
+# Senior SDET-Specific Puzzles and Scenarios
 These scenarios distinguish a Senior SDET from a candidate who focuses only on coding problems. They evaluate debugging skills, automation architecture, API testing, CI/CD reliability, and problem-solving ability.
 
 | Interview Problem                                         |                                                What the Interviewer Evaluates |
@@ -448,7 +452,7 @@ For each scenario, prepare an answer covering:
 4. **Solution:** Describe the immediate fix and long-term prevention.
 5. **Validation:** Explain how you would confirm the fix and prevent regression.
 
-
+==================================================================================================================================================================
 # 1. REST Assured validation — complete code
 # Scenario: Send a GET request to fetch a user and validate the HTTP status, response body, headers, and response time.
 # ----> This is also a way of writing code, prefer testNG approach
@@ -492,8 +496,11 @@ public class UserApiTest {
     }
 }
 
-# 2. Types of validations in REST Assured
-Validation type	REST Assured example
+==================================================================================================================================================================
+# Types of validations in REST Assured
+
+Validation type	REST Assured example:
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Status code	         	   |   .statusCode(200)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Response body	  		   |   .body("data.id", equalTo(2))
@@ -515,7 +522,8 @@ JSON schema	               |   Validate the complete response structure against 
 Business rules	  		   |   Validate that returned values satisfy application-specific requirements
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-# 3. 3. Extract response and validate using TestNG assertions
+==================================================================================================================================================================
+# Extract response and validate using TestNG assertions
 Sometimes an interviewer expects you to extract the response and write assertions separately.
 import io.restassured.response.Response;
 import org.testng.Assert;
@@ -556,7 +564,7 @@ public class UserApiValidationTest {
     }
 }
 
-
+==================================================================================================================================================================
 # difference between request specification and response specification
 Request Specification = What you send to the API.
 
@@ -578,7 +586,7 @@ Applied using	            given() / spec()	                                     
 Main benefit	            Avoids repeating request setup	                                    Avoids repeating common response validations
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-
+==================================================================================================================================================================
 # (Very important) 2. Request Specification example
 Suppose multiple API tests use the same base URI, authentication token, and content type.
 import io.restassured.builder.RequestSpecBuilder;
@@ -629,8 +637,8 @@ given()
 - responseSpec → validates common response expectations.
 - Assert.assertEquals(response.getStatusCode(), 200) → performs a direct assertion on the response using TestNG or JUnit, rather than requiring a ResponseSpecification.
 
-
-# what are the components of an http request?
+==================================================================================================================================================================
+# What are the components of an http request?
 1. Request line
 Specifies the HTTP method, target resource, and protocol version.
 POST /api/users HTTP/1.1
@@ -649,7 +657,8 @@ Carries data sent to the server, commonly with POST, PUT, or PATCH.
   "role": "SDET"
 }
 
-# how to execute a postman collection endto end
+==================================================================================================================================================================
+# how to execute a postman collection end to end
 # End-to-end execution flow
 1. Create or import collection
 Organize API requests and test scripts.
@@ -671,6 +680,7 @@ Review passed/failed assertions and execution details.
 
 7. Integrate with CI/CD
 
+==================================================================================================================================================================
 # API mocking sample example using [RestAssured + wiremock] for interview perspective.
 1. What is API mocking?
 API mocking means creating a simulated API that behaves like a real API without depending on the actual backend service.
@@ -891,15 +901,20 @@ In a real project, I would use this approach when dependent services are unavail
 
 REST Assured acts as the API client that sends requests and validates responses, whereas WireMock acts as the mock server that provides predefined responses.
 
-
+==================================================================================================================================================================
 # How to implement parallel execution of APIs (rest assured + TestNG + Java)
 
 
+==================================================================================================================================================================
 # For this, API automation — REST Assured + Java + TestNG How to download a report and check if it has been successfully downloaded then read the data from or validate the data or contents?
 
+
+==================================================================================================================================================================
 # How to download a report and check if it has been successfully downloaded then read the data from or validate the data or contents? (Both UI(JAVA + Selenium) and API(Rest assured  + Java + TestNG))
 
 
+
+==================================================================================================================================================================
 # How to validate pagination in restassured
 Pagination testing in REST Assured means validating that an API returns data in correct pages, respects the requested page size, provides correct pagination metadata, and does not return duplicate or missing records across pages.
 
@@ -1072,6 +1087,7 @@ Assert.assertEquals(expectedTotalPages, 3);
 
 This is useful for validating pagination metadata against actual business data.
 
+==================================================================================================================================================================
 # How to pass authentication or authorization token?
 In API testing, we generally pass an authentication or authorization token in the HTTP request headers. The most common approach is the Bearer Token mechanism.
 
@@ -1196,6 +1212,7 @@ Don't hardcode access tokens in your automation framework. Instead:
 - Never log actual tokens or credentials.
 One important point: A token is not necessarily authorization by itself. The server validates the token and checks the associated roles, scopes, or permissions before allowing access.
 
+==================================================================================================================================================================
 # What is Contract testing in APIs or API contract testing?
 API Contract Testing is a testing approach used to verify that an API provider (server) and its consumers (clients) agree on how an API should behave.
 
